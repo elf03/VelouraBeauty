@@ -55,7 +55,7 @@ Veritabanı bağlantı ayarı `appsettings.json` dosyasındadır. Varsayılan ya
 
 Ürünlerde renk bilgisi ürün alanı olarak tutulur. Ayrı bir kategori alanı kullanılmamaktadır. İletişim formu henüz mesaj gönderme işlevine sahip değildir. Kullanıcı girişi ve yönetici yetkilendirmesi bulunmadığından yönetim işlemleri herkese açıktır.
 
-## Geliştirme için sonraki adımlar
+## Geliştirmek için sonraki adımlar
 
 - Kullanıcı girişi ve yönetici yetkilendirmesi eklemek
 - Ürünlerde arama ve filtreleme geliştirmek
