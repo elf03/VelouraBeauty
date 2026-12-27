@@ -12,8 +12,7 @@
           method="post"
           enctype="multipart/form-data">
 
-        <div asp-validation-summary="ModelOnly"
-             class="text-danger mb-3"></div>
+        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
 
         <div class="mb-3">
             <label asp-for="Name" class="form-label">Ürün Adı</label>
@@ -27,7 +26,6 @@
             <span asp-validation-for="Brand" class="text-danger"></span>
         </div>
 
-        
         <div class="mb-3">
             <label asp-for="Renk" class="form-label">Renk</label>
             <input asp-for="Renk" class="form-control" />
@@ -42,40 +40,23 @@
 
         <div class="mb-3">
             <label asp-for="Description" class="form-label">Açıklama</label>
-            <textarea asp-for="Description"
-                      class="form-control"
-                      rows="4"></textarea>
+            <textarea asp-for="Description" class="form-control" rows="4"></textarea>
             <span asp-validation-for="Description" class="text-danger"></span>
         </div>
 
         <div class="mb-3">
             <label asp-for="Price" class="form-label">Fiyat (₺)</label>
-            <input asp-for="Price"
-                   class="form-control"
-                   type="number"
-                   min="0"
-                   step="0.01" />
+            <input asp-for="Price" class="form-control" type="number" min="0" max="10000" step="0.01" />
             <span asp-validation-for="Price" class="text-danger"></span>
         </div>
 
         <div class="mb-3">
             <label for="image" class="form-label">Ürün Görseli</label>
-            <input type="file"
-                   name="image"
-                   id="image"
-                   class="form-control"
-                   accept=".jpg,.jpeg,.png,.webp" />
+            <input type="file" name="image" id="image" class="form-control" accept=".jpg,.jpeg,.png,.webp" />
         </div>
 
-        <button type="submit" class="btn btn-dark">
-            Ürünü Kaydet
-        </button>
-
-        <a asp-controller="Home"
-           asp-action="Index"
-           class="btn btn-outline-secondary">
-            İptal
-        </a>
+        <button type="submit" class="btn btn-dark">Ürünü Kaydet</button>
+        <a asp-controller="Home" asp-action="Index" class="btn btn-outline-secondary">İptal</a>
     </form>
 </div>
 
