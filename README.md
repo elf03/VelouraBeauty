@@ -1,20 +1,20 @@
-# VelouraBeauty 💄
+# VelouraBeauty
 
-VelouraBeauty, makyaj ürünlerini ve makyaj rehberlerini tek yerde topladığım bir web uygulaması. ASP.NET Core MVC ve Entity Framework Core öğrenirken geliştirdim. Amacım ekleme, listeleme, güncelleme ve silme (CRUD) işlemlerini gerçek bir senaryo üzerinde uygulamaktı.
+VelouraBeauty, makyaj ürünlerini ve makyaj rehberlerini tek yerde sunan bir web uygulamasıdır. ASP.NET Core MVC ve Entity Framework Core kullanılarak geliştirilmiştir. Uygulama; ürün ve rehber içeriklerinin eklenmesi, listelenmesi, görüntülenmesi, güncellenmesi ve silinmesi işlemlerini destekler.
 
-## Neler var?
+## Özellikler
 
-- **Ana sayfa:** Tanıtım görseli, ürün kartları, ürün tablosu ve rehber kartları
-- **Makyaj ürünleri:** Ad, marka, renk, tür, açıklama, fiyat ve görsel bilgisiyle ürün yönetimi
-- **Makyaj rehberleri:** Başlık, açıklama, uygulama adımları ve görselle rehber yönetimi
-- **Görsel yükleme:** JPG, JPEG, PNG ve WEBP
+- **Ana sayfa:** Tanıtım alanı, ürün kartları ve makyaj rehberleri
+- **Makyaj ürünleri:** Ürün adı, marka, renk, ürün türü, açıklama, fiyat ve görsel bilgileriyle CRUD işlemleri
+- **Makyaj rehberleri:** Başlık, açıklama, uygulama adımları ve görsel bilgileriyle CRUD işlemleri
+- **Görsel yükleme:** JPG, JPEG, PNG ve WEBP dosyaları
 - **Form doğrulama:** Zorunlu alan, uzunluk ve karakter kontrolleri
 - **Diğer sayfalar:** Bilgi, Hakkımızda ve İletişim
 
-## Kullandığım teknolojiler
+## Kullanılan teknolojiler
 
-- C# / ASP.NET Core MVC (.NET 10)
-- Entity Framework Core 10 (Code First ve Migrations)
+- C# ve ASP.NET Core MVC (.NET 10)
+- Entity Framework Core 10
 - SQL Server Express
 - Razor, Bootstrap, HTML, CSS ve JavaScript
 
@@ -28,13 +28,15 @@ VelouraBeauty/
 ├── Models/         # MakeupProduct, MakeupTutorial
 ├── ViewModels/     # Ana sayfa modeli
 ├── Views/          # Razor sayfaları
-├── wwwroot/        # CSS, JS ve görseller
+├── wwwroot/        # CSS, JavaScript ve görseller
 └── Program.cs
 ```
 
 ## Kurulum
 
 Gerekenler: .NET 10 SDK ve SQL Server Express.
+
+Projeyi klonlayın:
 
 ```bash
 git clone https://github.com/elf03/VelouraBeauty.git
@@ -45,21 +47,17 @@ dotnet ef database update
 dotnet run --launch-profile http
 ```
 
-Ardından http://localhost:5022 adresini açın.
+Uygulama başlatıldıktan sonra terminalde belirtilen yerel adresi tarayıcıda açın.
 
-Bağlantı cümlesi `appsettings.json` içindedir ve `.\SQLEXPRESS` sunucusunu kullanır. Farklı bir SQL Server kullanıyorsanız burayı değiştirin.
+Veritabanı bağlantı ayarı `appsettings.json` dosyasındadır. Varsayılan yapılandırma `.\SQLEXPRESS` SQL Server örneğini kullanır. Farklı bir SQL Server kullanıyorsanız bağlantı cümlesini kendi ortamınıza göre düzenleyin.
 
-## Bilinen sorunlar
+## Proje hakkında
 
-- Ürün ekleme ve düzenleme formu kaydetmiyor: `MakeupProduct.cs` içinde `Renk` alanına ait doğrulama kuralları `ImagePath` alanının üzerinde kalmış.
-- `Kategori` migration'ı duruyor ama modelde bu alan yok. Bu uyumsuzluk `dotnet ef database update` adımında hata verebilir.
-- Ürün listelerindeki "Renk" düğmesinin karşılığı olan bir action yok.
-- İletişim formu henüz mesaj göndermiyor.
-- Kullanıcı girişi olmadığı için herkes içerik ekleyip silebiliyor.
+Ürünlerde renk bilgisi ürün alanı olarak tutulur. Ayrı bir kategori alanı kullanılmamaktadır. İletişim formu henüz mesaj gönderme işlevine sahip değildir. Kullanıcı girişi ve yönetici yetkilendirmesi bulunmadığından yönetim işlemleri herkese açıktır.
 
-## Yapmak istediklerim
+## Geliştirme için sonraki adımlar
 
-- Yukarıdaki hataları düzeltmek
-- Kullanıcı girişi ve yönetici yetkisi eklemek
-- Ürünlerde arama ve filtreleme
-- Yüklenen görseller için boyut sınırı
+- Kullanıcı girişi ve yönetici yetkilendirmesi eklemek
+- Ürünlerde arama ve filtreleme geliştirmek
+- Yüklenen görseller için dosya boyutu sınırı belirlemek
+- İletişim formunu mesaj gönderir hâle getirmek
