@@ -1,0 +1,53 @@
+@model VelouraBeauty.Models.MakeupProduct
+
+@{
+    ViewData["Title"] = "Ürün Detayı";
+}
+
+<div class="container py-5">
+     <a href="/#urunler" class="btn btn-outline-secondary mb-4">
+        ← Ürünlere Dön
+    </a>
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card shadow-sm">
+                @if (!string.IsNullOrWhiteSpace(Model.ImagePath))
+                {
+                    <img src="@Model.ImagePath"
+                         class="card-img-top"
+                         alt="@Model.Name"
+                         style="max-height: 420px; object-fit: cover;" />
+                }
+
+                <div class="card-body p-4">
+                    <h1 class="h2 mb-3">@Model.Name</h1>
+
+                    <p class="text-muted mb-2">
+                        Marka: @Model.Brand
+                    </p>
+
+                    <p class="h5 mt-4">Ürün Rengi:</p>
+                        Renk: @Model.Renk
+                    </p>
+                    <h2 class="h5 mt-4">Ürün Açıklaması</h2>
+                    <p class="text-secondary">@Model.Description</p>
+
+                    <p class="fs-5 fw-semibold">
+                        @Model.Price.ToString("N2") ₺
+                    </p>
+
+                    <div class="d-flex flex-wrap gap-2 mt-4">
+                        <a asp-controller="MakeupProduct"
+                           asp-action="Edit"
+                           asp-route-id="@Model.Id"
+                           class="btn btn-outline-primary">
+                            Düzenle
+                        </a>
+
+                    
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

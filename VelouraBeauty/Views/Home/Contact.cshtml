@@ -1,0 +1,60 @@
+@{
+    ViewData["Title"] = "İletişim";
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <h1 class="mb-3">İletişim</h1>
+
+            <p class="text-muted mb-4">
+                VelouraBeauty hakkında soru, görüş ve önerilerinizi
+                bizimle paylaşabilirsiniz.
+            </p>
+
+            <div class="card shadow-sm">
+                <div class="card-body p-4">
+                    <h2 class="h4 mb-3">Bize Ulaşın</h2>
+
+                    <form>
+                        <div class="mb-3">
+                            <label for="name" class="form-label">Ad Soyad</label>
+                            <input id="name" name="name" type="text"
+                                   class="form-control"
+                                   placeholder="Adınızı ve soyadınızı yazın" />
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="email" class="form-label">E-posta</label>
+                            <input id="email" name="email" type="email"
+                                   class="form-control"
+                                   placeholder="ornek@mail.com" />
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="subject" class="form-label">Konu</label>
+                            <input id="subject" name="subject" type="text"
+                                   class="form-control"
+                                   placeholder="Mesajınızın konusu" />
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="message" class="form-label">Mesajınız</label>
+                            <textarea id="message" name="message"
+                                      class="form-control" rows="5"
+                                      placeholder="Mesajınızı yazın"></textarea>
+                        </div>
+
+                        <button type="button" class="btn btn-dark" disabled>
+                            Mesaj Gönder
+                        </button>
+
+                        <p class="form-text mt-2 mb-0">
+                            Mesaj gönderme özelliği henüz etkinleştirilmedi.
+                        </p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,310 @@
+﻿@model VelouraBeauty.ViewModels.HomeIndexViewModel
+
+@{
+    ViewData["Title"] = "Ana Sayfa";
+}
+
+<div class="container-fluid py-4">
+    <main class="col-12">
+
+        <!-- Genel Bakış -->
+      <section id="anasayfa" class="content-section">
+    <div class="text-center py-5">
+        <p class="text-uppercase text-muted mb-2">VelouraBeauty</p>
+
+        <h1 class="display-4 fw-semibold">
+            Güzellik ve makyaj dünyası
+        </h1>
+<section id="anasayfa" class="home-hero">
+    <img src="~/images/home-hero.png"
+         alt="VelouraBeauty güzellik ve makyaj"
+         class="home-hero-image" />
+
+    <div class="home-hero-overlay"></div>
+
+    <div class="home-hero-content">
+        <p class="home-hero-eyebrow">VELOURABEAUTY</p>
+
+        <h1>Güzelliğini<br />kendi tarzınla keşfet.</h1>
+
+        <p class="home-hero-description">
+            Makyaj ürünlerini incele, ilham veren rehberlerle
+            kendi stilini oluştur.
+        </p>
+
+        <div class="home-hero-buttons">
+            <a asp-controller="Home"
+               asp-action="Index"
+               asp-fragment="urunler"
+               class="home-hero-button home-hero-button-primary">
+                Ürünleri Keşfet
+            </a>
+
+            <a asp-controller="Home"
+               asp-action="Index"
+               asp-fragment="rehber"
+               class="home-hero-button home-hero-button-secondary">
+                Makyaj Rehberleri
+            </a>
+        </div>
+    </div>
+</section>
+        <p class="lead text-secondary">
+            Makyaj ürünlerini incele, yeni uygulama önerileri keşfet.
+        </p>
+
+       
+    </div>
+</section>
+
+        <!-- MAKYAJ ÜRÜNLERİ: Ürün ekleme düğmesi ve fotoğraflı kartlar -->
+        <section id="urunler" class="content-section d-none">
+            <h1 class="mb-4">Makyaj Ürünleri</h1>
+
+          
+            @if (Model.Products.Count == 0)
+            {
+                <p class="text-muted">Henüz ürün eklenmedi.</p>
+            }
+            else
+            {
+                <div class="row g-4">
+                    @foreach (var product in Model.Products)
+                    {
+                        <div class="col-sm-6 col-lg-4">
+                            <div class="card h-100 shadow-sm">
+                                @if (!string.IsNullOrWhiteSpace(product.ImagePath))
+                                {
+                                    <img src="@product.ImagePath"
+                                         class="card-img-top"
+                                         alt="@product.Name"
+                                         style="height: 220px; object-fit: cover;" />
+                                }
+
+                                <div class="card-body">
+                                    <h1 class="h5 card-title">
+                                        @product.Name
+                                    </h1>
+
+                                     <p class="card-text">
+                                        @product.Renk
+                                    </p>
+
+                                       <p class="text-muted mb-1">
+                                        @product.Brand
+                                    </p>
+
+                                
+
+                                    <p class="card-text">
+                                        @product.Description
+                                    </p>
+
+                                    <p class="fw-semibold mb-0">
+                                        @product.Price.ToString("N2") ₺
+                                    </p>
+
+                                    <div class="d-flex flex-wrap gap-2 mt-3">
+                                        <a asp-controller="MakeupProduct"
+                                           asp-action="Details"
+                                           asp-route-id="@product.Id"
+                                           class="btn btn-outline-secondary btn-sm">
+                                            Detay
+                                        </a>
+
+                                        <a asp-controller="MakeupProduct"
+                                           asp-action="Edit"
+                                           asp-route-id="@product.Id"
+                                           class="btn btn-outline-primary btn-sm">
+                                            Düzenle
+                                        </a>
+
+                                        <a asp-controller="MakeupProduct"
+                                           asp-action="Delete"
+                                           asp-route-id="@product.Id"
+                                           class="btn btn-outline-danger btn-sm">
+                                            Sil
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            }
+        </section>
+
+        <!-- MAKYAJ ÜRÜN LİSTESİ: Satırlı tablo ve işlem bağlantıları -->
+        <section id="makyaj-urun-listesi" class="content-section d-none">
+            <h1 class="mb-4">Makyaj Malzemeleri</h1>
+
+            @if (Model.Products.Count == 0)
+            {
+                <p class="text-muted">Henüz ürün eklenmedi.</p>
+            }
+            else
+            {
+                <div class="table-responsive">
+                    <table class="table theme-accent align-middle">
+                        <thead>
+                            <tr>
+                                <th scope="col">Ürün</th>
+                                <th scope="col">Marka</th>
+                                <th scope="col">Renk</th>
+                                <th scope="col">Tür</th>
+                                <th scope="col">Fiyat</th>
+                                <th scope="col">İşlemler</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            @foreach (var product in Model.Products)
+                            {
+                                <tr>
+                                    <td class="fw-semibold">@product.Name</td>
+                                    <td>@product.Brand</td>
+                                    <td>@product.Renk</td>
+                                    <td>@product.ProductType</td>
+                                    <td>@product.Price.ToString("N2") ₺</td>
+                                    <td>
+
+                                        <div class="d-flex flex-wrap gap-2">
+                                            <a asp-controller="MakeupProduct"
+                                               asp-action="Details"
+                                               asp-route-id="@product.Id"
+                                               class="btn btn-sm btn-outline-secondary">
+                                                Detay
+                                            </a>
+                                        <div class="product-action-buttons">
+                                            <a asp-controller="MakeupProduct"
+                                               asp-action="Edit"
+                                               asp-route-id="@product.Id"
+                                               class="btn btn-sm btn-outline-primary">
+                                                Düzenle
+                                            </a>
+
+                                            <a asp-controller="MakeupProduct"
+                                               asp-action="Delete"
+                                               asp-route-id="@product.Id"
+                                               class="btn btn-sm btn-outline-danger">
+                                                Sil
+                                            </a>
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+        </section>
+
+        <!-- Makyaj Rehberi -->
+        <section id="rehber" class="content-section d-none">
+            <h1 class="mb-4">Makyaj Rehberi</h1>
+
+
+            @if (Model.Tutorials.Count == 0)
+            {
+                <p class="text-muted">Henüz rehber eklenmedi.</p>
+            }
+            else
+            {
+                <div class="row g-4">
+                    @foreach (var tutorial in Model.Tutorials)
+                    {
+                        <div class="col-sm-6 col-lg-4">
+                            <div class="card h-100 shadow-sm">
+                                @if (!string.IsNullOrWhiteSpace(tutorial.ImagePath))
+                                {
+                                    <img src="@tutorial.ImagePath"
+                                         class="card-img-top"
+                                         alt="@tutorial.Title"
+                                         style="height: 220px; object-fit: cover;" />
+                                }
+
+                                <div class="card-body">
+                                    <h2 class="h5 card-title">
+                                        @tutorial.Title
+                                    </h2>
+
+                                    <p class="card-text">
+                                        @tutorial.Description
+                                    </p>
+
+                                    <p class="card-text text-muted">
+                                        @tutorial.Steps
+                                    </p>
+
+                                    <div class="d-flex flex-wrap gap-2 mt-3">
+                                        <a asp-controller="MakeupTutorial"
+                                           asp-action="Details"
+                                           asp-route-id="@tutorial.Id"
+                                           class="btn btn-outline-secondary btn-sm">
+                                            Detay
+                                        </a>
+
+                                        <a asp-controller="MakeupTutorial"
+                                           asp-action="Edit"
+                                           asp-route-id="@tutorial.Id"
+                                           class="btn btn-outline-primary btn-sm">
+                                            Düzenle
+                                        </a>
+
+                                        <a asp-controller="MakeupTutorial"
+                                           asp-action="Delete"
+                                           asp-route-id="@tutorial.Id"
+                                           class="btn btn-outline-danger btn-sm">
+                                            Sil
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            }
+        </section>
+
+    </main>
+</div>
+
+@section Scripts {
+    <script>
+        function showSection(sectionId) {
+            const validSections = [
+                "anasayfa",
+                "urunler",
+                "makyaj-urun-listesi",
+                "rehber"
+            ];
+
+            if (!validSections.includes(sectionId)) {
+                sectionId = "anasayfa";
+            }
+
+            document.querySelectorAll(".content-section").forEach(section => {
+                section.classList.add("d-none");
+            });
+
+            const selectedSection = document.getElementById(sectionId);
+
+            if (selectedSection) {
+                selectedSection.classList.remove("d-none");
+            }
+        }
+
+        function showSectionFromHash() {
+            const sectionId =
+                window.location.hash.substring(1) || "anasayfa";
+
+            showSection(sectionId);
+        }
+
+        // Sayfa açıldığında URL'deki bölümü göster.
+        showSectionFromHash();
+
+        // Menü bağlantısına tıklanınca doğru bölümü göster.
+        window.addEventListener("hashchange", showSectionFromHash);
+    </script>
+}

@@ -1,0 +1,188 @@
+﻿<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>@ViewData["Title"] - VelouraBeauty</title>
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/VelouraBeauty.styles.css" asp-append-version="true" />
+</head>
+
+<body>
+<header class="site-header">
+    <button type="button"
+            class="hamburger-button"
+            data-bs-toggle="offcanvas"
+            data-bs-target="#sideMenu"
+            aria-controls="sideMenu"
+            aria-label="Menüyü aç">
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+
+    <a class="site-brand"
+       asp-controller="Home"
+       asp-action="Index"
+       asp-fragment="anasayfa">
+        VelouraBeauty
+    </a>
+
+    <nav class="header-nav" aria-label="Ana navigasyon">
+        <a asp-controller="Home"
+           asp-action="Index"
+           asp-fragment="anasayfa">
+            Ana Sayfa
+        </a>
+
+        <a asp-controller="Home"
+           asp-action="Information">
+            Bilgi
+        </a>
+
+        <a asp-controller="Home"
+           asp-action="About">
+            Hakkımızda
+        </a>
+
+        <a asp-controller="Home"
+           asp-action="Contact">
+            İletişim
+        </a>
+    </nav>
+</header>
+
+    <nav id="sideMenu"
+         class="offcanvas offcanvas-start side-menu"
+         tabindex="-1"
+         aria-labelledby="sideMenuLabel">
+
+        <div class="offcanvas-header side-menu-header">
+            <span id="sideMenuLabel">VelouraBeauty</span>
+
+            <button type="button"
+                    class="btn-close btn-close-white"
+                    data-bs-dismiss="offcanvas"
+                    aria-label="Menüyü kapat">
+            </button>
+        </div>
+
+        <div class="offcanvas-body">
+            <a asp-controller="Home"
+               asp-action="Index"
+               asp-fragment="anasayfa"
+               class="side-menu-link">
+                Genel Bakış
+            </a>
+
+
+            <!-- Makyaj Ürünleri -->
+            <div class="side-menu-group">
+                <div class="side-menu-parent-row">
+                    <a asp-controller="Home"
+                       asp-action="Index"
+                       asp-fragment="urunler"
+                       class="side-menu-link side-menu-parent-link">
+                        Makyaj Ürünleri
+                    </a>
+
+                    <button class="side-menu-expand"
+                            type="button"
+                            data-bs-toggle="collapse"
+                            data-bs-target="#makeupSubmenu"
+                            aria-expanded="false"
+                            aria-controls="makeupSubmenu"
+                            aria-label="Makyaj Ürünleri alt menüsünü aç">
+                        <span class="side-menu-arrow">⌄</span>
+                    </button>
+                </div>
+
+            <div id="makeupSubmenu" class="collapse side-submenu">
+    <a asp-controller="Home"
+       asp-action="Index"
+       asp-fragment="urunler"
+       class="side-submenu-link">
+        Ürün Kartları
+    </a>
+
+    <a asp-controller="Home"
+       asp-action="Index"
+       asp-fragment="makyaj-urun-listesi"
+       class="side-submenu-link">
+        Ürün Listesi
+    </a>
+
+    <a asp-controller="MakeupProduct"
+       asp-action="Create"
+       class="side-submenu-link">
+        Ürün Ekle
+    </a>
+</div>
+            </div>
+
+            <!-- Makyaj Rehberi -->
+            <div class="side-menu-group">
+                <div class="side-menu-parent-row">
+                    <a asp-controller="Home"
+                       asp-action="Index"
+                       asp-fragment="rehber"
+                       class="side-menu-link side-menu-parent-link">
+                        Makyaj Rehberi
+                    </a>
+
+                    <button class="side-menu-expand"
+                            type="button"
+                            data-bs-toggle="collapse"
+                            data-bs-target="#tutorialSubmenu"
+                            aria-expanded="false"
+                            aria-controls="tutorialSubmenu"
+                            aria-label="Makyaj Rehberi alt menüsünü aç">
+                        <span class="side-menu-arrow">⌄</span>
+                    </button>
+                </div>
+
+             <div id="tutorialSubmenu" class="collapse side-submenu">
+    <a asp-controller="Home"
+       asp-action="Index"
+       asp-fragment="rehber"
+       class="side-submenu-link">
+        Rehber Kartları
+    </a>
+
+    <a asp-controller="MakeupTutorial"
+       asp-action="Index"
+       class="side-submenu-link">
+        Rehber Listesi
+    </a>
+
+    <a asp-controller="MakeupTutorial"
+       asp-action="Create"
+       class="side-submenu-link">
+        Rehber Ekle
+    </a>
+</div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="border-top footer text-muted">
+        <div class="container">
+            © 2026 - VelouraBeauty
+        </div>
+    </footer>
+
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

@@ -1,0 +1,711 @@
+html {
+  font-size: 14px;
+  position: relative;
+  min-height: 100%;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+body {
+  margin-bottom: 60px;
+}
+
+.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
+  color: var(--bs-secondary-color);
+  text-align: end;
+}
+
+.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
+  text-align: start;
+}
+.hamburger-icon {
+    display: inline-flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 22px;
+    height: 16px;
+    vertical-align: middle;
+}
+
+.hamburger-icon span {
+    display: block;
+    width: 100%;
+    height: 2px;
+    background-color: currentColor;
+    border-radius: 2px;
+}
+/* Üst başlık alanı */
+.site-header {
+    min-height: 72px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 12px 24px;
+    background: #fff;
+    border-bottom: 1px solid #f3d4df;
+    position: relative;
+    z-index: 1000;
+}
+
+/* Site adı */
+.site-brand {
+    color: #C2185B;
+    font-size: 1.35rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+/* Hamburger düğmesi */
+.hamburger-button {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    border: 1px solid #F4B6CB;
+    border-radius: 8px;
+    background: #FFF0F5;
+    cursor: pointer;
+}
+
+/* Hamburgerin üç çizgisi */
+.hamburger-button span {
+    width: 22px;
+    height: 2px;
+    display: block;
+    background: #C2185B;
+    border-radius: 2px;
+}
+
+/* Bootstrap Offcanvas ile uyumlu yan menü */
+.side-menu {
+    --bs-offcanvas-width: min(300px, 85vw);
+    background: #E91E63;
+    color: #fff;
+}
+
+.side-menu-header {
+    min-height: 76px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    color: #fff;
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+.side-menu .offcanvas-body {
+    padding: 0 0 24px;
+}
+
+.side-menu-link {
+    display: block;
+    padding: 18px 28px;
+    color: #fff;
+    font-size: 1.05rem;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.side-menu-link:hover,
+.side-menu-link:focus,
+.side-submenu-link:hover,
+.side-submenu-link:focus {
+    background: rgba(255, 255, 255, 0.15);
+    color: #fff;
+}
+
+.side-menu-parent-row {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    gap: 8px;
+}
+
+.side-menu-parent-link {
+    flex: 1;
+    min-width: 0;
+}
+
+.side-menu-expand {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 36px;
+    width: 36px;
+    height: 36px;
+    margin-right: 12px;
+    padding: 0;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 8px;
+    background: transparent;
+    color: #fff;
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.side-menu-expand:hover {
+    background: rgba(255, 255, 255, 0.12);
+}
+
+.side-menu-arrow {
+    display: inline-block;
+    transition: transform 0.2s ease;
+}
+
+.side-menu-expand[aria-expanded="true"] .side-menu-arrow {
+    transform: rotate(180deg);
+}
+
+.side-submenu {
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+.side-submenu-link {
+    display: block;
+    padding: 14px 32px;
+    color: #fff;
+    font-size: 0.95rem;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.menu-close {
+    border: 0;
+    background: transparent;
+    color: #fff;
+    font-size: 2rem;
+    line-height: 1;
+    cursor: pointer;
+}
+
+/* Menü açıkken arka planı karart */
+.menu-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 1050;
+    background: rgba(0, 0, 0, 0.35);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.25s ease;
+}
+
+.menu-backdrop.is-visible {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Menü açıkken sayfanın arka planda kaymasını engelle */
+body.menu-open {
+    overflow: hidden;
+}
+
+/* Tablo temaları */
+.table.theme-primary {
+    --bs-table-bg: #102a43;
+    --bs-table-color: #ffffff;
+}
+
+.table.theme-accent {
+    --bs-table-bg: #168bff;
+    --bs-table-color: #ffffff;
+}
+
+.table.theme-success {
+    --bs-table-bg: #d1e7dd;
+    --bs-table-color: #0f5132;
+}
+
+.table.theme-danger {
+    --bs-table-bg: #f8d7da;
+    --bs-table-color: #842029;
+}
+
+.table.theme-warning {
+    --bs-table-bg: #fff3cd;
+    --bs-table-color: #664d03;
+}
+
+.table.theme-info {
+    --bs-table-bg: #cff4fc;
+    --bs-table-color: #055160;
+}
+
+.table.theme-inverse {
+    --bs-table-bg: #212529;
+    --bs-table-color: #ffffff;
+}
+
+.table.theme-secondary {
+    --bs-table-bg: #e2e3e5;
+    --bs-table-color: #41464b;
+}
+.theme-primary {
+    background-color: #102a43 !important;
+    color: #ffffff !important;
+}
+
+.theme-secondary {
+    background-color: #f1f4f8 !important;
+    color: #212529 !important;
+}
+
+.theme-primary th,
+.theme-secondary td {
+    color: inherit;
+}
+/* Makyaj Malzemeleri - alt alta renkli satırlar */
+.makeup-product-list {
+    display: flex;
+    flex-direction: column;
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.makeup-product-row {
+    padding: 14px 18px;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.12);
+}
+
+.makeup-product-row:last-child {
+    border-bottom: none;
+}
+
+.makeup-product-name {
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.makeup-product-info {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 28px;
+}
+
+/* Satır renkleri */
+.makeup-product-row.theme-primary {
+    background-color: #cfe8ff;
+    color: #0066cc;
+}
+
+.makeup-product-row.theme-accent {
+    background-color: #e4ddff;
+    color: #6038cc;
+}
+
+.makeup-product-row.theme-success {
+    background-color: #d1f2df;
+    color: #008447;
+}
+
+.makeup-product-row.theme-danger {
+    background-color: #ffdddd;
+    color: #c82333;
+}
+
+.makeup-product-row.theme-warning {
+    background-color: #fff5d2;
+    color: #997000;
+}
+
+.makeup-product-row.theme-info {
+    background-color: #d1f1ff;
+    color: #0086b3;
+}
+
+.makeup-product-row.theme-inverse {
+    background-color: #e3e5e7;
+    color: #212529;
+}
+
+.makeup-product-row.theme-secondary {
+    background-color: #f0f1f2;
+    color: #606970;
+}
+
+@media (max-width: 576px) {
+    .makeup-product-info {
+        flex-direction: column;
+        gap: 4px;
+    }
+}
+.sidebar-menu-item {
+    width: 100%;
+}
+
+.sidebar-menu-link,
+.sidebar-submenu-link {
+    display: block;
+    width: 100%;
+    padding: 12px 20px;
+    color: #fff;
+    text-decoration: none;
+}
+
+.sidebar-menu-link {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.sidebar-menu-link:hover,
+.sidebar-submenu-link:hover {
+    background-color: rgba(255, 255, 255, 0.12);
+    color: #fff;
+}
+
+.sidebar-submenu-link {
+    padding-left: 36px;
+    background-color: rgba(0, 0, 0, 0.10);
+    font-size: 0.92rem;
+}
+
+.sidebar-menu-arrow {
+    transition: transform 0.2s ease;
+}
+
+.sidebar-menu-link[aria-expanded="true"] .sidebar-menu-arrow {
+    transform: rotate(180deg);
+}
+/* Makyaj menüsü */
+.side-menu-parent-row {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    gap: 8px;
+}
+
+
+
+
+
+
+
+.side-menu-submenu {
+    display: none;
+    margin: 4px 0 10px 12px;
+    padding-left: 12px;
+    border-left: 2px solid rgba(255, 255, 255, 0.45);
+}
+
+.side-menu-submenu.open {
+    display: block;
+}
+
+.side-menu-sublink {
+    display: block;
+    padding: 10px 12px;
+    border-radius: 7px;
+    color: #fff;
+    background: rgba(255, 255, 255, 0.10);
+    font-size: 14px;
+    line-height: 1.4;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+}
+
+.side-menu-sublink:hover,
+.side-menu-sublink:focus {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.18);
+    text-decoration: none;
+}
+
+/* Makyaj ürün listesi - pembe tablo */
+#makyaj-urun-listesi .table {
+    --bs-table-bg: #fff0f5;
+    --bs-table-color: #5b1830;
+    --bs-table-border-color: #f3b5ca;
+    border-color: #f3b5ca;
+}
+
+#makyaj-urun-listesi .table thead th {
+    background-color: #e91e63;
+    color: #fff;
+    border-color: #e91e63;
+}
+
+#makyaj-urun-listesi .table tbody tr:nth-child(even) td {
+    background-color: #ffe0eb;
+    color: #5b1830;
+}
+
+#makyaj-urun-listesi .table tbody tr:nth-child(odd) td {
+    background-color: #fff0f5;
+    color: #5b1830;
+}
+
+#makyaj-urun-listesi .table tbody tr:hover td {
+    background-color: #ffc1d6;
+    color: #5b1830;
+}
+
+/* Düzenle ve Sil düğmeleri */
+#makyaj-urun-listesi .product-action-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+#makyaj-urun-listesi .product-action-buttons .btn {
+    min-width: 84px;
+    border-radius: 8px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+#makyaj-urun-listesi .product-action-buttons .btn-outline-primary {
+    color: #b51d5c;
+    border-color: #d63384;
+}
+
+#makyaj-urun-listesi .product-action-buttons .btn-outline-primary:hover {
+    background-color: #d63384;
+    border-color: #d63384;
+    color: #fff;
+}
+
+#makyaj-urun-listesi .product-action-buttons .btn-outline-danger {
+    color: #842029;
+    border-color: #dc3545;
+}
+
+#makyaj-urun-listesi .product-action-buttons .btn-outline-danger:hover {
+    background-color: #dc3545;
+    border-color: #dc3545;
+    color: #fff;
+}
+/* Ürün kartları */
+.product-card {
+    overflow: hidden;
+    border: 1px solid #e8d5df;
+    border-radius: 14px;
+    box-shadow: 0 4px 14px rgba(80, 30, 50, 0.08);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.product-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 22px rgba(80, 30, 50, 0.14);
+}
+
+.product-card-image {
+    width: 100%;
+    height: 245px;
+    object-fit: cover;
+    background-color: #f8f5f6;
+}
+
+.product-card-no-image {
+    height: 245px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #8a7b82;
+    background-color: #f8f5f6;
+}
+
+.product-card .card-body {
+    padding: 1.25rem;
+}
+
+.product-card .card-title {
+    color: #292329;
+    font-weight: 600;
+}
+
+.product-card-price {
+    color: #d4145a;
+    font-size: 1.15rem;
+    font-weight: 700;
+}
+/* Üst menüyü sağa hizala */
+.site-header {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.header-nav {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 28px;
+    margin-left: auto;
+    padding: 0 28px 0 16px;
+    flex-shrink: 0;
+}
+
+.header-nav a,
+.header-nav a:visited {
+    color: #000;
+    text-decoration: none;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.header-nav a:hover,
+.header-nav a:focus {
+    color: #e91e63;
+    text-decoration: none;
+}
+
+@media (max-width: 700px) {
+    .header-nav {
+        gap: 10px;
+        padding-right: 12px;
+    }
+
+    .header-nav a {
+        font-size: 0.8rem;
+    }
+}
+.home-hero {
+    position: relative !important;
+    display: flex !important;
+    align-items: center !important;
+    min-height: 500px;
+    overflow: hidden;
+    margin: 28px 0 48px;
+    border-radius: 12px;
+    isolation: isolate;
+}
+
+.home-hero .home-hero-image {
+    position: absolute !important;
+    inset: 0 !important;
+    z-index: -2;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    object-position: center;
+}
+
+.home-hero .home-hero-overlay {
+    position: absolute !important;
+    inset: 0 !important;
+    z-index: -1;
+    background: linear-gradient(
+        90deg,
+        rgba(25, 15, 15, 0.62) 0%,
+        rgba(25, 15, 15, 0.28) 55%,
+        rgba(25, 15, 15, 0.02) 100%
+    );
+}
+
+.home-hero .home-hero-content {
+    position: relative !important;
+    z-index: 1;
+    width: 100%;
+    max-width: 680px;
+    padding: 60px;
+    color: #fff;
+    text-align: left;
+}
+
+.home-hero .home-hero-content h1 {
+    color: #fff;
+    font-size: clamp(2.2rem, 5vw, 4rem);
+    line-height: 1.1;
+}
+
+.home-hero .home-hero-eyebrow,
+.home-hero .home-hero-description {
+    color: #fff;
+}
+
+.home-hero .home-hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+@media (max-width: 600px) {
+    .home-hero {
+        min-height: 430px;
+    }
+
+    .home-hero .home-hero-content {
+        padding: 28px;
+    }
+}
+/* Banner içindeki bağlantıları beyaz yap */
+.home-hero .home-hero-buttons a {
+    color: #fff !important;
+    text-decoration: #c2185b !important;
+}
+
+/* Banner bağlantılarının görünümü */
+.home-hero .home-hero-button-primary {
+    background: #e91e63;
+    border: 1px solid #e91e63;
+}
+
+.home-hero .home-hero-button-secondary {
+     background: #e91e63;
+    border: 1px solid #e91e63;
+}
+
+.home-hero .home-hero-button-primary:hover,
+.home-hero .home-hero-button-secondary:hover {
+    color: #fff !important;
+    background: #c2185b;
+    border-color: #c2185b;
+}
+/* Makyaj Rehberi listesi */
+.tutorial-table {
+    border-color: #f3b5ca;
+}
+
+.tutorial-table thead th {
+    background-color: #e91e63;
+    color: #fff;
+    border-color: #e91e63;
+    font-weight: 600;
+}
+
+.tutorial-table tbody tr:nth-child(odd) td {
+    background-color: #fff0f5;
+}
+
+.tutorial-table tbody tr:nth-child(even) td {
+    background-color: #fff;
+}
+
+.tutorial-table tbody tr:hover td {
+    background-color: #ffe0eb;
+}
+
+.tutorial-table td {
+    border-color: #f3b5ca;
+}
+
+/* Yeni rehber ekle butonu */
+.tutorial-add-button {
+    background-color: #e91e63;
+    border: 1px solid #e91e63;
+    color: #fff;
+}
+
+.tutorial-add-button:hover {
+    background-color: #c2185b;
+    border-color: #c2185b;
+    color: #fff;
+}
+
+/* Sayfa başlığı */
+.tutorial-list-page h1 {
+    color: #222;
+}

@@ -1,0 +1,98 @@
+@model IEnumerable<VelouraBeauty.Models.MakeupProduct>
+
+@{
+    ViewData["Title"] = "Makyaj Ürünleri";
+}
+
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="mb-0">Makyaj Ürünleri</h1>
+
+        <a asp-controller="MakeupProduct"
+           asp-action="Create"
+           class="btn btn-primary">
+            Yeni Ürün Ekle
+        </a>
+    </div>
+
+    @if (!Model.Any())
+    {
+        <p class="text-muted">Henüz ürün eklenmedi.</p>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table table-hover align-middle theme-secondary">
+                <thead class="theme-primary">
+                    <tr>
+                        <th>Görsel</th>
+                        <th>Ürün Adı</th>
+                        <th>Marka</th>
+                        <th>Ürün Türü</th>
+                        <th>Fiyat</th>
+                        <th>İşlemler</th>
+                        <th>Renk</th>
+                    </tr>
+                </thead>
+
+              <tbody>
+   <tbody>
+    @foreach (var product in Model)
+    {
+        <tr>
+            <td>
+                @if (!string.IsNullOrEmpty(product.ImagePath))
+                {
+                    <img src="@product.ImagePath"
+                         alt="@product.Name"
+                         style="width: 60px; height: 60px; object-fit: cover;" />
+                }
+            </td>
+            <td>@product.Name</td>
+            <td>@product.Brand</td>
+            <td>@product.ProductType</td>
+            <td>@product.Price.ToString("C")</td>
+            <td>@product.Renk</td>
+            <td>
+                <div class="d-flex flex-wrap gap-2">
+                  <td>
+    <div class="d-flex flex-wrap gap-2">
+        <a asp-controller="MakeupProduct"
+           asp-action="Details"
+           asp-route-id="@product.Id"
+           class="btn btn-sm btn-outline-secondary">
+            Detay
+        </a>
+
+        <a asp-controller="MakeupProduct"
+           asp-action="Edit"
+           asp-route-id="@product.Id"
+           class="btn btn-sm btn-outline-primary">
+            Düzenle
+        </a>
+
+        <a asp-controller="MakeupProduct"
+           asp-action="Delete"
+           asp-route-id="@product.Id"
+           class="btn btn-sm btn-outline-danger">
+            Sil
+        </a>
+
+          <a asp-controller="MakeupProduct"
+           asp-action="Renk"
+           asp-route-id="@product.Id"
+           class="btn btn-sm btn-outline-primary">
+            Renk
+        </a>
+    </div>
+</td>
+                </div>
+            </td>
+        </tr>
+    }
+</tbody>
+</tbody>
+            </table>
+        </div>
+    }
+</div>

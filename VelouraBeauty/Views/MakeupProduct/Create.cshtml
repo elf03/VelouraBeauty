@@ -1,0 +1,84 @@
+@model VelouraBeauty.Models.MakeupProduct
+
+@{
+    ViewData["Title"] = "Ürün Ekle";
+}
+
+<div class="container py-4">
+    <h1 class="mb-4">Yeni Makyaj Ürünü</h1>
+
+    <form asp-controller="MakeupProduct"
+          asp-action="Create"
+          method="post"
+          enctype="multipart/form-data">
+
+        <div asp-validation-summary="ModelOnly"
+             class="text-danger mb-3"></div>
+
+        <div class="mb-3">
+            <label asp-for="Name" class="form-label">Ürün Adı</label>
+            <input asp-for="Name" class="form-control" />
+            <span asp-validation-for="Name" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Brand" class="form-label">Marka</label>
+            <input asp-for="Brand" class="form-control" />
+            <span asp-validation-for="Brand" class="text-danger"></span>
+        </div>
+
+        
+        <div class="mb-3">
+            <label asp-for="Renk" class="form-label">Renk</label>
+            <input asp-for="Renk" class="form-control" />
+            <span asp-validation-for="Renk" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="ProductType" class="form-label">Ürün Türü</label>
+            <input asp-for="ProductType" class="form-control" />
+            <span asp-validation-for="ProductType" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Description" class="form-label">Açıklama</label>
+            <textarea asp-for="Description"
+                      class="form-control"
+                      rows="4"></textarea>
+            <span asp-validation-for="Description" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Price" class="form-label">Fiyat (₺)</label>
+            <input asp-for="Price"
+                   class="form-control"
+                   type="number"
+                   min="0"
+                   step="0.01" />
+            <span asp-validation-for="Price" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label for="image" class="form-label">Ürün Görseli</label>
+            <input type="file"
+                   name="image"
+                   id="image"
+                   class="form-control"
+                   accept=".jpg,.jpeg,.png,.webp" />
+        </div>
+
+        <button type="submit" class="btn btn-dark">
+            Ürünü Kaydet
+        </button>
+
+        <a asp-controller="Home"
+           asp-action="Index"
+           class="btn btn-outline-secondary">
+            İptal
+        </a>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

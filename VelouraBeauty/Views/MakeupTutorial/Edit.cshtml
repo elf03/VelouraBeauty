@@ -1,0 +1,74 @@
+@model VelouraBeauty.Models.MakeupTutorial
+
+@{
+    ViewData["Title"] = "Rehberi Düzenle";
+}
+
+<div class="container py-4">
+    <h1 class="mb-4">Makyaj Rehberini Düzenle</h1>
+
+    <form asp-controller="MakeupTutorial"
+          asp-action="Edit"
+          asp-route-id="@Model.Id"
+          method="post"
+          enctype="multipart/form-data">
+
+        <input type="hidden" asp-for="Id" />
+
+        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+        <div class="mb-3">
+            <label asp-for="Title" class="form-label">Rehber Başlığı</label>
+            <input asp-for="Title" class="form-control" />
+            <span asp-validation-for="Title" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Description" class="form-label">Açıklama</label>
+            <textarea asp-for="Description"
+                      class="form-control"
+                      rows="3"></textarea>
+            <span asp-validation-for="Description" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Steps" class="form-label">Uygulama Adımları</label>
+            <textarea asp-for="Steps"
+                      class="form-control"
+                      rows="6"></textarea>
+            <span asp-validation-for="Steps" class="text-danger"></span>
+        </div>
+
+        @if (!string.IsNullOrWhiteSpace(Model.ImagePath))
+        {
+            <div class="mb-3">
+                <label class="form-label">Mevcut Görsel</label>
+                <div>
+                    <img src="@Model.ImagePath"
+                         alt="@Model.Title"
+                         style="max-width: 180px; max-height: 180px; object-fit: contain;" />
+                </div>
+            </div>
+        }
+
+        <div class="mb-3">
+            <label class="form-label">Yeni Görsel Seç (isteğe bağlı)</label>
+            <input type="file"
+                   name="image"
+                   class="form-control"
+                   accept=".jpg,.jpeg,.png,.webp" />
+        </div>
+
+        <button type="submit" class="btn btn-primary">
+            Değişiklikleri Kaydet
+        </button>
+
+        <a href="/#rehber" class="btn btn-secondary">
+            İptal
+        </a>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
