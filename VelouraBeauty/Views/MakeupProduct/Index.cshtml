@@ -28,70 +28,56 @@
                         <th>Görsel</th>
                         <th>Ürün Adı</th>
                         <th>Marka</th>
+                        <th>Renk</th>
                         <th>Ürün Türü</th>
                         <th>Fiyat</th>
                         <th>İşlemler</th>
-                        <th>Renk</th>
                     </tr>
                 </thead>
+                <tbody>
+                    @foreach (var product in Model)
+                    {
+                        <tr>
+                            <td>
+                                @if (!string.IsNullOrEmpty(product.ImagePath))
+                                {
+                                    <img src="@product.ImagePath"
+                                         alt="@product.Name"
+                                         style="width: 60px; height: 60px; object-fit: cover;" />
+                                }
+                            </td>
+                            <td>@product.Name</td>
+                            <td>@product.Brand</td>
+                            <td>@product.Renk</td>
+                            <td>@product.ProductType</td>
+                            <td>@product.Price.ToString("C", new System.Globalization.CultureInfo("tr-TR"))</td>
+                            <td>
+                                <div class="d-flex flex-wrap gap-2">
+                                    <a asp-controller="MakeupProduct"
+                                       asp-action="Details"
+                                       asp-route-id="@product.Id"
+                                       class="btn btn-sm btn-outline-secondary">
+                                        Detay
+                                    </a>
 
-              <tbody>
-   <tbody>
-    @foreach (var product in Model)
-    {
-        <tr>
-            <td>
-                @if (!string.IsNullOrEmpty(product.ImagePath))
-                {
-                    <img src="@product.ImagePath"
-                         alt="@product.Name"
-                         style="width: 60px; height: 60px; object-fit: cover;" />
-                }
-            </td>
-            <td>@product.Name</td>
-            <td>@product.Brand</td>
-            <td>@product.ProductType</td>
-            <td>@product.Price.ToString("C")</td>
-            <td>@product.Renk</td>
-            <td>
-                <div class="d-flex flex-wrap gap-2">
-                  <td>
-    <div class="d-flex flex-wrap gap-2">
-        <a asp-controller="MakeupProduct"
-           asp-action="Details"
-           asp-route-id="@product.Id"
-           class="btn btn-sm btn-outline-secondary">
-            Detay
-        </a>
+                                    <a asp-controller="MakeupProduct"
+                                       asp-action="Edit"
+                                       asp-route-id="@product.Id"
+                                       class="btn btn-sm btn-outline-primary">
+                                        Düzenle
+                                    </a>
 
-        <a asp-controller="MakeupProduct"
-           asp-action="Edit"
-           asp-route-id="@product.Id"
-           class="btn btn-sm btn-outline-primary">
-            Düzenle
-        </a>
-
-        <a asp-controller="MakeupProduct"
-           asp-action="Delete"
-           asp-route-id="@product.Id"
-           class="btn btn-sm btn-outline-danger">
-            Sil
-        </a>
-
-          <a asp-controller="MakeupProduct"
-           asp-action="Renk"
-           asp-route-id="@product.Id"
-           class="btn btn-sm btn-outline-primary">
-            Renk
-        </a>
-    </div>
-</td>
-                </div>
-            </td>
-        </tr>
-    }
-</tbody>
-</tbody>
+                                    <a asp-controller="MakeupProduct"
+                                       asp-action="Delete"
+                                       asp-route-id="@product.Id"
+                                       class="btn btn-sm btn-outline-danger">
+                                        Sil
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
             </table>
         </div>
     }
