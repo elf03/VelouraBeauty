@@ -25,6 +25,13 @@ public class MakeupProduct
         ErrorMessage = "Ürün türü yalnızca harf, rakam, boşluk ve tire içerebilir.")]
     public string ProductType { get; set; } = string.Empty;
 
+    [Required(ErrorMessage = "Renk zorunludur.")]
+    [StringLength(50, ErrorMessage = "Renk en fazla 50 karakter olabilir.")]
+    [RegularExpression(
+        @"^[a-zA-Z0-9ğüşöçıİĞÜŞÖÇ\s-]+$",
+        ErrorMessage = "Renk yalnızca harf, rakam, boşluk ve tire içerebilir.")]
+    public string Renk { get; set; } = string.Empty;
+
     [Required(ErrorMessage = "Açıklama zorunludur.")]
     [StringLength(1000)]
     public string Description { get; set; } = string.Empty;
@@ -33,14 +40,5 @@ public class MakeupProduct
     [Column(TypeName = "decimal(10,2)")]
     public decimal Price { get; set; }
 
-    public String Renk { get; set; }
-
-    [Required(ErrorMessage = "Renk zorunludur.")]
-    [StringLength(50)]
-    [RegularExpression(
-        @"^[a-zA-Z0-9ğüşöçıİĞÜŞÖÇ\s-]+$",
-        ErrorMessage = "Renk yalnızca harf, boşluk ve tire içerebilir.")]
-
-    
     public string? ImagePath { get; set; }
 }
